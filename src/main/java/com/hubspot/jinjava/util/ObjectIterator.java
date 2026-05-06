@@ -28,6 +28,11 @@ public final class ObjectIterator {
 
   @SuppressWarnings("unchecked")
   public static ForLoop getLoop(Object obj) {
+      return getLoop(obj, null);
+  }
+
+  @SuppressWarnings("unchecked")
+  public static ForLoop getLoop(Object obj, Integer loopVarsSize) {
     if (obj == null) {
       return new ForLoop(Collections.emptyIterator(), 0);
     }
@@ -43,6 +48,11 @@ public final class ObjectIterator {
     }
     // map
     if (obj instanceof Map) {
+      if (loopVarsSize == 2) {
+        Collection<?> clt = ((Map<Object, Object>)obj).entrySet();
+        return new ForLoop( clt.iterator(), clt.size());
+      }
+
       boolean iterateOverMapKeys =
         JinjavaInterpreter.getCurrent() != null &&
         JinjavaInterpreter

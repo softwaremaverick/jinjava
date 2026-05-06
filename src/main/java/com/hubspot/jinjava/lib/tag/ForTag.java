@@ -155,11 +155,11 @@ public class ForTag implements Tag {
     List<String> loopVars,
     Object collection
   ) {
-    ForLoop loop = ObjectIterator.getLoop(collection);
+    ForLoop loop = ObjectIterator.getLoop(collection, loopVars.size());
 
     try (InterpreterScopeClosable c = interpreter.enterScope()) {
       if (interpreter.isValidationMode() && !loop.hasNext()) {
-        loop = ObjectIterator.getLoop(new DummyObject());
+        loop = ObjectIterator.getLoop(new DummyObject(), loopVars.size());
         interpreter.getContext().setValidationMode(true);
       }
 
